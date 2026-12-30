@@ -1,0 +1,110 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:1.00000,0.95686,0.90196,1.00000",
+          "srgb:0.98824,0.78824,0.64314,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.22745,0.19608,0.40784,1.00000",
+          "srgb:0.09020,0.06667,0.17255,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Sun",
+      "layers": [
+        {
+          "name": "Sun",
+          "glass": true,
+          "image-name-specializations": [
+            {
+              "value": "sun-light.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "sun-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "sun-dark.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      },
+      "specular": true
+    },
+    {
+      "name": "Grooves",
+      "layers": [
+        {
+          "name": "Grooves",
+          "glass": true,
+          "image-name-specializations": [
+            {
+              "value": "grooves-light.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "grooves-dark.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "grooves-dark.svg"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      },
+      "specular": true
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

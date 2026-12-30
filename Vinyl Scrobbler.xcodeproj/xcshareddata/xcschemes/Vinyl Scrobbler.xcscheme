@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1620"
+   LastUpgradeVersion = "2730"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
-      buildImplicitDependencies = "YES"
-      buildArchitectures = "Automatic">
+      buildImplicitDependencies = "YES">
       <BuildActionEntries>
          <BuildActionEntry
             buildForTesting = "YES"
@@ -15,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "CC1669402D21EE66006B9CA3"
+               BlueprintIdentifier = "5C0000000000000000000040"
                BuildableName = "Vinyl Scrobbler.app"
                BlueprintName = "Vinyl Scrobbler"
                ReferencedContainer = "container:Vinyl Scrobbler.xcodeproj">
@@ -29,30 +28,6 @@
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES"
       shouldAutocreateTestPlan = "YES">
-      <Testables>
-         <TestableReference
-            skipped = "NO"
-            parallelizable = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "CC1669512D21EE67006B9CA3"
-               BuildableName = "Vinyl ScrobblerTests.xctest"
-               BlueprintName = "Vinyl ScrobblerTests"
-               ReferencedContainer = "container:Vinyl Scrobbler.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO"
-            parallelizable = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "CC16695B2D21EE67006B9CA3"
-               BuildableName = "Vinyl ScrobblerUITests.xctest"
-               BlueprintName = "Vinyl ScrobblerUITests"
-               ReferencedContainer = "container:Vinyl Scrobbler.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
-      </Testables>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
@@ -68,7 +43,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "CC1669402D21EE66006B9CA3"
+            BlueprintIdentifier = "5C0000000000000000000040"
             BuildableName = "Vinyl Scrobbler.app"
             BlueprintName = "Vinyl Scrobbler"
             ReferencedContainer = "container:Vinyl Scrobbler.xcodeproj">
@@ -85,7 +60,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "CC1669402D21EE66006B9CA3"
+            BlueprintIdentifier = "5C0000000000000000000040"
             BuildableName = "Vinyl Scrobbler.app"
             BlueprintName = "Vinyl Scrobbler"
             ReferencedContainer = "container:Vinyl Scrobbler.xcodeproj">

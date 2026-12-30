@@ -7,616 +7,254 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		CC16697F2D21EFF8006B9CA3 /* ScrobbleKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC16697E2D21EFF8006B9CA3 /* ScrobbleKit */; };
-		CCAF793C2D293E4800B76191 /* ScrobbleKit in Frameworks */ = {isa = PBXBuildFile; productRef = CCAF793B2D293E4800B76191 /* ScrobbleKit */; };
-		CCAF793F2D293E9D00B76191 /* ScrobbleKit in Frameworks */ = {isa = PBXBuildFile; productRef = CCAF793E2D293E9D00B76191 /* ScrobbleKit */; };
-		CCAF79BB2D293FAA00B76191 /* ScrobbleKit in Frameworks */ = {isa = PBXBuildFile; productRef = CCAF79BA2D293FAA00B76191 /* ScrobbleKit */; };
+		5C0000000000000000000001 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000010 /* AppIcon.icns */; };
+		5C0000000000000000000002 /* Assets.car in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000016 /* Assets.car */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		CC1669532D21EE67006B9CA3 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = CC1669392D21EE66006B9CA3 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = CC1669402D21EE66006B9CA3;
-			remoteInfo = "Vinyl Scrobbler";
-		};
-		CC16695D2D21EE67006B9CA3 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = CC1669392D21EE66006B9CA3 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = CC1669402D21EE66006B9CA3;
-			remoteInfo = "Vinyl Scrobbler";
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
-		CC1669412D21EE66006B9CA3 /* Vinyl Scrobbler.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Vinyl Scrobbler.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		CC1669522D21EE67006B9CA3 /* Vinyl ScrobblerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Vinyl ScrobblerTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		CC16695C2D21EE67006B9CA3 /* Vinyl ScrobblerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Vinyl ScrobblerUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		CC16697C2D21EF23006B9CA3 /* ScrobbleKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = ScrobbleKit; path = ../ScrobbleKit; sourceTree = "<group>"; };
+		5C0000000000000000000010 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = AppIcon.icns; path = packaging/macos/AppIcon.icns; sourceTree = "<group>"; };
+		5C0000000000000000000011 /* Vinyl Scrobbler.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Vinyl Scrobbler.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C0000000000000000000012 /* Cargo.toml */ = {isa = PBXFileReference; lastKnownFileType = text; path = Cargo.toml; sourceTree = "<group>"; };
+		5C0000000000000000000013 /* build.rs */ = {isa = PBXFileReference; lastKnownFileType = text; path = build.rs; sourceTree = "<group>"; };
+		5C0000000000000000000014 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		5C0000000000000000000015 /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
+		5C0000000000000000000016 /* Assets.car */ = {isa = PBXFileReference; lastKnownFileType = file; name = Assets.car; path = packaging/macos/Assets.car; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		CC1669432D21EE66006B9CA3 /* Vinyl Scrobbler */ = {
+		5C0000000000000000000020 /* src */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Vinyl Scrobbler";
+			path = src;
 			sourceTree = "<group>";
 		};
-		CC1669552D21EE67006B9CA3 /* Vinyl ScrobblerTests */ = {
+		5C0000000000000000000021 /* native */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Vinyl ScrobblerTests";
+			path = native;
 			sourceTree = "<group>";
 		};
-		CC16695F2D21EE67006B9CA3 /* Vinyl ScrobblerUITests */ = {
+		5C0000000000000000000022 /* tests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Vinyl ScrobblerUITests";
+			path = tests;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000023 /* assets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = assets;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000024 /* packaging */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = packaging;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000025 /* scripts */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = scripts;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000026 /* docs */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = docs;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
-/* Begin PBXFrameworksBuildPhase section */
-		CC16693E2D21EE66006B9CA3 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				CCAF793F2D293E9D00B76191 /* ScrobbleKit in Frameworks */,
-				CC16697F2D21EFF8006B9CA3 /* ScrobbleKit in Frameworks */,
-				CCAF793C2D293E4800B76191 /* ScrobbleKit in Frameworks */,
-				CCAF79BB2D293FAA00B76191 /* ScrobbleKit in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		CC16694F2D21EE67006B9CA3 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		CC1669592D21EE67006B9CA3 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
-
 /* Begin PBXGroup section */
-		CC1669382D21EE66006B9CA3 = {
+		5C0000000000000000000030 = {
 			isa = PBXGroup;
 			children = (
-				CC1669432D21EE66006B9CA3 /* Vinyl Scrobbler */,
-				CC1669552D21EE67006B9CA3 /* Vinyl ScrobblerTests */,
-				CC16695F2D21EE67006B9CA3 /* Vinyl ScrobblerUITests */,
-				CC16697B2D21EF23006B9CA3 /* Frameworks */,
-				CC1669422D21EE66006B9CA3 /* Products */,
+				5C0000000000000000000020 /* src */,
+				5C0000000000000000000021 /* native */,
+				5C0000000000000000000022 /* tests */,
+				5C0000000000000000000023 /* assets */,
+				5C0000000000000000000024 /* packaging */,
+				5C0000000000000000000025 /* scripts */,
+				5C0000000000000000000026 /* docs */,
+				5C0000000000000000000012 /* Cargo.toml */,
+				5C0000000000000000000013 /* build.rs */,
+				5C0000000000000000000014 /* README.md */,
+				5C0000000000000000000015 /* AGENTS.md */,
+				5C0000000000000000000010 /* AppIcon.icns */,
+				5C0000000000000000000016 /* Assets.car */,
+				5C0000000000000000000031 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		CC1669422D21EE66006B9CA3 /* Products */ = {
+		5C0000000000000000000031 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CC1669412D21EE66006B9CA3 /* Vinyl Scrobbler.app */,
-				CC1669522D21EE67006B9CA3 /* Vinyl ScrobblerTests.xctest */,
-				CC16695C2D21EE67006B9CA3 /* Vinyl ScrobblerUITests.xctest */,
+				5C0000000000000000000011 /* Vinyl Scrobbler.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		CC16697B2D21EF23006B9CA3 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				CC16697C2D21EF23006B9CA3 /* ScrobbleKit */,
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		CC1669402D21EE66006B9CA3 /* Vinyl Scrobbler */ = {
+		5C0000000000000000000040 /* Vinyl Scrobbler */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CC1669662D21EE67006B9CA3 /* Build configuration list for PBXNativeTarget "Vinyl Scrobbler" */;
+			buildConfigurationList = 5C0000000000000000000061 /* Build configuration list for PBXNativeTarget "Vinyl Scrobbler" */;
 			buildPhases = (
-				CC16693D2D21EE66006B9CA3 /* Sources */,
-				CC16693E2D21EE66006B9CA3 /* Frameworks */,
-				CC16693F2D21EE66006B9CA3 /* Resources */,
+				5C0000000000000000000041 /* Resources */,
+				5C0000000000000000000042 /* Build with Cargo */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				CC1669432D21EE66006B9CA3 /* Vinyl Scrobbler */,
 			);
 			name = "Vinyl Scrobbler";
-			packageProductDependencies = (
-				CC16697E2D21EFF8006B9CA3 /* ScrobbleKit */,
-				CCAF793B2D293E4800B76191 /* ScrobbleKit */,
-				CCAF793E2D293E9D00B76191 /* ScrobbleKit */,
-				CCAF79BA2D293FAA00B76191 /* ScrobbleKit */,
-			);
 			productName = "Vinyl Scrobbler";
-			productReference = CC1669412D21EE66006B9CA3 /* Vinyl Scrobbler.app */;
+			productReference = 5C0000000000000000000011 /* Vinyl Scrobbler.app */;
 			productType = "com.apple.product-type.application";
-		};
-		CC1669512D21EE67006B9CA3 /* Vinyl ScrobblerTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = CC1669692D21EE67006B9CA3 /* Build configuration list for PBXNativeTarget "Vinyl ScrobblerTests" */;
-			buildPhases = (
-				CC16694E2D21EE67006B9CA3 /* Sources */,
-				CC16694F2D21EE67006B9CA3 /* Frameworks */,
-				CC1669502D21EE67006B9CA3 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				CC1669542D21EE67006B9CA3 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				CC1669552D21EE67006B9CA3 /* Vinyl ScrobblerTests */,
-			);
-			name = "Vinyl ScrobblerTests";
-			packageProductDependencies = (
-			);
-			productName = "Vinyl ScrobblerTests";
-			productReference = CC1669522D21EE67006B9CA3 /* Vinyl ScrobblerTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		CC16695B2D21EE67006B9CA3 /* Vinyl ScrobblerUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = CC16696C2D21EE67006B9CA3 /* Build configuration list for PBXNativeTarget "Vinyl ScrobblerUITests" */;
-			buildPhases = (
-				CC1669582D21EE67006B9CA3 /* Sources */,
-				CC1669592D21EE67006B9CA3 /* Frameworks */,
-				CC16695A2D21EE67006B9CA3 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				CC16695E2D21EE67006B9CA3 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				CC16695F2D21EE67006B9CA3 /* Vinyl ScrobblerUITests */,
-			);
-			name = "Vinyl ScrobblerUITests";
-			packageProductDependencies = (
-			);
-			productName = "Vinyl ScrobblerUITests";
-			productReference = CC16695C2D21EE67006B9CA3 /* Vinyl ScrobblerUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		CC1669392D21EE66006B9CA3 /* Project object */ = {
+		5C0000000000000000000050 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1620;
-				LastUpgradeCheck = 1620;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
-					CC1669402D21EE66006B9CA3 = {
-						CreatedOnToolsVersion = 16.2;
-					};
-					CC1669512D21EE67006B9CA3 = {
-						CreatedOnToolsVersion = 16.2;
-						TestTargetID = CC1669402D21EE66006B9CA3;
-					};
-					CC16695B2D21EE67006B9CA3 = {
-						CreatedOnToolsVersion = 16.2;
-						TestTargetID = CC1669402D21EE66006B9CA3;
+					5C0000000000000000000040 = {
+						CreatedOnToolsVersion = 27.3;
 					};
 				};
 			};
-			buildConfigurationList = CC16693C2D21EE66006B9CA3 /* Build configuration list for PBXProject "Vinyl Scrobbler" */;
+			buildConfigurationList = 5C0000000000000000000060 /* Build configuration list for PBXProject "Vinyl Scrobbler" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = CC1669382D21EE66006B9CA3;
+			mainGroup = 5C0000000000000000000030;
 			minimizedProjectReferenceProxies = 1;
-			packageReferences = (
-				CCAF79B92D293FAA00B76191 /* XCLocalSwiftPackageReference "../ScrobbleKit" */,
-			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = CC1669422D21EE66006B9CA3 /* Products */;
+			productRefGroup = 5C0000000000000000000031 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				CC1669402D21EE66006B9CA3 /* Vinyl Scrobbler */,
-				CC1669512D21EE67006B9CA3 /* Vinyl ScrobblerTests */,
-				CC16695B2D21EE67006B9CA3 /* Vinyl ScrobblerUITests */,
+				5C0000000000000000000040 /* Vinyl Scrobbler */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		CC16693F2D21EE66006B9CA3 /* Resources */ = {
+		5C0000000000000000000041 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		CC1669502D21EE67006B9CA3 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		CC16695A2D21EE67006B9CA3 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				5C0000000000000000000001 /* AppIcon.icns in Resources */,
+				5C0000000000000000000002 /* Assets.car in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXSourcesBuildPhase section */
-		CC16693D2D21EE66006B9CA3 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
+/* Begin PBXShellScriptBuildPhase section */
+		5C0000000000000000000042 /* Build with Cargo */ = {
+			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		CC16694E2D21EE67006B9CA3 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Build with Cargo";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+				"$(DERIVED_FILE_DIR)/never-made-so-that-cargo-is-always-asked",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "exec \"$SRCROOT/scripts/xcode.sh\"\n";
+			showEnvVarsInLog = 0;
 		};
-		CC1669582D21EE67006B9CA3 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		CC1669542D21EE67006B9CA3 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = CC1669402D21EE66006B9CA3 /* Vinyl Scrobbler */;
-			targetProxy = CC1669532D21EE67006B9CA3 /* PBXContainerItemProxy */;
-		};
-		CC16695E2D21EE67006B9CA3 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = CC1669402D21EE66006B9CA3 /* Vinyl Scrobbler */;
-			targetProxy = CC16695D2D21EE67006B9CA3 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		CC1669642D21EE67006B9CA3 /* Debug */ = {
+		5C0000000000000000000070 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
+				ARCHS = arm64;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				USE_HEADERMAP = NO;
 			};
 			name = Debug;
 		};
-		CC1669652D21EE67006B9CA3 /* Release */ = {
+		5C0000000000000000000071 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
+				ARCHS = arm64;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				SDKROOT = macosx;
-				SWIFT_COMPILATION_MODE = wholemodule;
+				USE_HEADERMAP = NO;
 			};
 			name = Release;
 		};
-		CC1669672D21EE67006B9CA3 /* Debug */ = {
+		5C0000000000000000000072 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
-				CODE_SIGN_ENTITLEMENTS = "Vinyl Scrobbler/Vinyl_Scrobbler.entitlements";
+				CODE_SIGN_ENTITLEMENTS = packaging/macos/VinylScrobbler.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 90;
 				DEVELOPMENT_TEAM = 478SKTUXHT;
 				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Vinyl-Scrobbler-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Vinyl Scrobbler";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
-				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSAppleMusicUsageDescription = "This app uses Apple Music to enrich the player experience.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses the microphone to identify and scrobble tracks using Shazam.";
-				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.0.9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = packaging/macos/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.russmckendrick.vinyl-scrobbler";
 				PRODUCT_NAME = "Vinyl Scrobbler";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				STRIP_INSTALLED_PRODUCT = NO;
 			};
 			name = Debug;
 		};
-		CC1669682D21EE67006B9CA3 /* Release */ = {
+		5C0000000000000000000073 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
-				CODE_SIGN_ENTITLEMENTS = "Vinyl Scrobbler/Vinyl_Scrobbler.entitlements";
+				CODE_SIGN_ENTITLEMENTS = packaging/macos/VinylScrobbler.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 90;
 				DEVELOPMENT_TEAM = 478SKTUXHT;
 				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Vinyl-Scrobbler-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Vinyl Scrobbler";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
-				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSAppleMusicUsageDescription = "This app uses Apple Music to enrich the player experience.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses the microphone to identify and scrobble tracks using Shazam.";
-				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.0.9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = packaging/macos/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.russmckendrick.vinyl-scrobbler";
 				PRODUCT_NAME = "Vinyl Scrobbler";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-		CC16696A2D21EE67006B9CA3 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 478SKTUXHT;
-				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "russmckendrick.Vinyl-ScrobblerTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Vinyl Scrobbler.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Vinyl Scrobbler";
-			};
-			name = Debug;
-		};
-		CC16696B2D21EE67006B9CA3 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 478SKTUXHT;
-				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "russmckendrick.Vinyl-ScrobblerTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Vinyl Scrobbler.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Vinyl Scrobbler";
-			};
-			name = Release;
-		};
-		CC16696D2D21EE67006B9CA3 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 478SKTUXHT;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "russmckendrick.Vinyl-ScrobblerUITests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TEST_TARGET_NAME = "Vinyl Scrobbler";
-			};
-			name = Debug;
-		};
-		CC16696E2D21EE67006B9CA3 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 478SKTUXHT;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "russmckendrick.Vinyl-ScrobblerUITests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TEST_TARGET_NAME = "Vinyl Scrobbler";
+				STRIP_INSTALLED_PRODUCT = NO;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		CC16693C2D21EE66006B9CA3 /* Build configuration list for PBXProject "Vinyl Scrobbler" */ = {
+		5C0000000000000000000060 /* Build configuration list for PBXProject "Vinyl Scrobbler" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CC1669642D21EE67006B9CA3 /* Debug */,
-				CC1669652D21EE67006B9CA3 /* Release */,
+				5C0000000000000000000070 /* Debug */,
+				5C0000000000000000000071 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CC1669662D21EE67006B9CA3 /* Build configuration list for PBXNativeTarget "Vinyl Scrobbler" */ = {
+		5C0000000000000000000061 /* Build configuration list for PBXNativeTarget "Vinyl Scrobbler" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				CC1669672D21EE67006B9CA3 /* Debug */,
-				CC1669682D21EE67006B9CA3 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		CC1669692D21EE67006B9CA3 /* Build configuration list for PBXNativeTarget "Vinyl ScrobblerTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				CC16696A2D21EE67006B9CA3 /* Debug */,
-				CC16696B2D21EE67006B9CA3 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		CC16696C2D21EE67006B9CA3 /* Build configuration list for PBXNativeTarget "Vinyl ScrobblerUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				CC16696D2D21EE67006B9CA3 /* Debug */,
-				CC16696E2D21EE67006B9CA3 /* Release */,
+				5C0000000000000000000072 /* Debug */,
+				5C0000000000000000000073 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCLocalSwiftPackageReference section */
-		CCAF79B92D293FAA00B76191 /* XCLocalSwiftPackageReference "../ScrobbleKit" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../ScrobbleKit;
-		};
-/* End XCLocalSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		CC16697E2D21EFF8006B9CA3 /* ScrobbleKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = ScrobbleKit;
-		};
-		CCAF793B2D293E4800B76191 /* ScrobbleKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = ScrobbleKit;
-		};
-		CCAF793E2D293E9D00B76191 /* ScrobbleKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = ScrobbleKit;
-		};
-		CCAF79BA2D293FAA00B76191 /* ScrobbleKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = ScrobbleKit;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = CC1669392D21EE66006B9CA3 /* Project object */;
+	rootObject = 5C0000000000000000000050 /* Project object */;
 }

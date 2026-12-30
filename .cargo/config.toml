@@ -1,0 +1,3 @@
+# The oldest macOS the app runs on. Info.plist says the same.
+[env]
+MACOSX_DEPLOYMENT_TARGET = "15.0"
