@@ -30,7 +30,8 @@ again.
    real Discogs and Last.fm. It only looks things up.
 3. Make the archive: `./scripts/archive.sh`. It builds, looks for anything App Review turns
    away (`scripts/audit.sh`), and shows the archive in Xcode's Organizer. **Product › Archive**
-   in `Vinyl Scrobbler.xcodeproj` does the same.
+   in `Vinyl Scrobbler.xcodeproj` does the same. Both sign it with the team's Apple Development
+   certificate: without one the Organizer says "No Team Found in Archive".
 4. In the Organizer choose **Distribute App › App Store Connect**. Xcode signs it with your
    distribution certificate, or offers to make one, and uploads it.
 5. Install the build from **TestFlight** and try the four things that only work with the real

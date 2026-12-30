@@ -7,11 +7,24 @@
 # Environment:
 #   ARCHS        Defaults to "arm64": version 2 is for Apple silicon only.
 #   ARCHIVE_DIR  Where to put it, without showing it in the Organizer.
+#   SIGN_IDENTITY  Defaults to "Apple Development". The Organizer takes the team from the
+#                signature, and will not upload an archive without one. It signs the app again
+#                for the App Store.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-app="$(STORE=1 ARCHS="${ARCHS:-arm64}" FEATURES= ./scripts/bundle.sh release | tail -n 1)"
+team=478SKTUXHT
+app="$(STORE=1 ARCHS="${ARCHS:-arm64}" FEATURES= SIGN_IDENTITY="${SIGN_IDENTITY:-Apple Development}" \
+    ./scripts/bundle.sh release | tail -n 1)"
 ./scripts/audit.sh "$app"
+
+signature="$(codesign -dvv "$app" 2>&1)"
+if ! grep -qx "TeamIdentifier=$team" <<<"$signature"; then
+    echo "The app is not signed by team $team, so the Organizer would not upload it." >&2
+    echo "Set SIGN_IDENTITY to one of that team's: security find-identity -v -p codesigning" >&2
+    exit 1
+fi
+signer="$(sed -n 's/^Authority=//p' <<<"$signature" | head -n 1)"
 
 read_app() { plutil -extract "$1" raw "$app/Contents/Info.plist"; }
 version="$(read_app CFBundleShortVersionString)"
@@ -46,9 +59,9 @@ cat > "$archive/Info.plist" <<PLIST
 		<key>CFBundleVersion</key>
 		<string>$build</string>
 		<key>SigningIdentity</key>
-		<string>-</string>
+		<string>$signer</string>
 		<key>Team</key>
-		<string>478SKTUXHT</string>
+		<string>$team</string>
 	</dict>
 	<key>ArchiveVersion</key>
 	<integer>2</integer>
