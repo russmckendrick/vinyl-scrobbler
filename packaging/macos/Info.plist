@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Vinyl Scrobbler</string>
+	<key>CFBundleExecutable</key>
+	<string>Vinyl Scrobbler</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<!-- The same as version 1: this is an update to it, and it finds its settings by it. -->
+	<key>CFBundleIdentifier</key>
+	<string>com.russmckendrick.vinyl-scrobbler</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Vinyl Scrobbler</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<!-- scripts/bundle.sh fills in both versions, from Cargo.toml and packaging/macos/build-number. -->
+	<key>CFBundleShortVersionString</key>
+	<string>0</string>
+	<key>CFBundleVersion</key>
+	<string>0</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>MacOSX</string>
+	</array>
+	<!-- All its encryption is macOS's own. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.music</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<!-- It lives in the menu bar, not the Dock. -->
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>This app uses Apple Music to find artwork for the album you are playing.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2024–2026 Russ McKendrick</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This app uses the microphone to identify the record you are playing with Shazam.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
+	<key>NSSupportsSuddenTermination</key>
+	<false/>
+</dict>
+</plist>

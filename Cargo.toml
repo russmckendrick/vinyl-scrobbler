@@ -1,0 +1,71 @@
+[package]
+name = "vinyl-scrobbler"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.98"
+description = "Scrobble your vinyl records to Last.fm from the macOS menu bar."
+license = "MIT"
+authors = ["Russ McKendrick"]
+repository = "https://github.com/russmckendrick/vinyl-scrobbler"
+publish = false
+
+[dependencies]
+anyhow = "1"
+async-channel = "2.5"
+futures = "0.3"
+# Pinned: GPUI is young, and the Kit brings the exact GPUI it was made for.
+gpui-kit = { version = "=1.2.0", default-features = false, features = ["gpui-pre", "component", "assets"] }
+# Compiles GPUI's shaders when the app starts, so a build needs only the Command Line Tools.
+gpui_platform = { version = "=0.3.0", features = ["runtime_shaders"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+# Last.fm signs its calls with MD5. Nothing else uses it.
+md5 = "0.8"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+core-foundation = "0.10"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+security-framework = "3"
+tray-icon = "0.29"
+
+[dev-dependencies]
+gpui-kit = { version = "=1.2.0", default-features = false, features = ["test-support"] }
+
+# Draws every screen to PNGs. GPUI has to draw on the main thread, which the usual test
+# harness keeps for itself.
+[[test]]
+name = "snapshots"
+harness = false
+
+[features]
+# Lets a script click, type and take pictures of the app (GPUI_KIT_DRIVER=stdin).
+# Development only: the App Store script refuses a build that has it.
+driver = ["gpui-kit/driver"]
+
+# GPUI's macOS backend with the private AppKit calls taken out, which the App Store
+# rejects. See vendor/README.md.
+[patch.crates-io]
+gpui_platform_macos = { path = "vendor/gpui_platform_macos" }
+
+[profile.dev]
+debug = 1
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+# The App Store archive takes the symbols out into a dSYM first, so crash reports can be read.
+debug = "line-tables-only"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unwrap_used = "warn"
