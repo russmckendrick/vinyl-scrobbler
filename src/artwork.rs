@@ -3,8 +3,9 @@
 
 use std::collections::HashMap;
 use std::sync::Arc;
+use std::time::Duration;
 
-use gpui_kit::{AppContext as _, Context, Hsla, RenderImage, hsla};
+use gpui_kit::{AppContext as _, AsyncApp, Context, Hsla, RenderImage, hsla};
 use image::imageops::{self, FilterType};
 use image::{DynamicImage, Frame, RgbaImage};
 
@@ -15,6 +16,8 @@ pub const SLEEVE: u32 = 640;
 /// As many pixels as the sleeve has on a Retina display. A smaller picture looks soft.
 pub const SHARP: u32 = 472;
 const THUMB: u32 = 112;
+/// How long to leave it before asking for a picture again.
+const AGAIN: Duration = Duration::from_millis(800);
 /// Enough results' worth. Only an evening of searching gets there.
 const THUMBS_KEPT: usize = 300;
 
@@ -151,17 +154,24 @@ fn colours(picture: &RgbaImage) -> Option<Colours> {
     Some(Colours { main, other })
 }
 
-async fn fetch(url: &str) -> Option<Vec<u8>> {
-    let answer = http::send(Request::get(url))
-        .await
-        .inspect_err(|error| tracing::debug!("{url}: {}", error.0))
-        .ok()?;
-    (answer.status == 200).then_some(answer.body)
+/// Asks for a picture, and once more if there was no answer: the connection may only have
+/// been dropped, and nothing else will ask for it again.
+async fn fetch(url: &str, cx: &AsyncApp) -> Option<Vec<u8>> {
+    let mut answer = http::send(Request::get(url)).await;
+    if let Err(error) = &answer {
+        tracing::debug!("{url}: {}", error.0);
+        cx.background_executor().timer(AGAIN).await;
+        answer = http::send(Request::get(url)).await;
+    }
+    answer
+        .ok()
+        .filter(|answer| answer.status == 200)
+        .map(|answer| answer.body)
 }
 
 /// Fetches and decodes an album's artwork. `None` if it isn't there or isn't a picture.
-pub async fn sleeve(url: &str, cx: &gpui_kit::AsyncApp) -> Option<Sleeve> {
-    let bytes = fetch(url).await?;
+pub async fn sleeve(url: &str, cx: &AsyncApp) -> Option<Sleeve> {
+    let bytes = fetch(url, cx).await?;
     cx.background_spawn(async move { Sleeve::decode(&bytes) })
         .await
 }
@@ -197,7 +207,7 @@ impl Thumbs {
         self.known.insert(url.to_owned(), None);
         let url = url.to_owned();
         cx.spawn(async move |thumbs, cx| {
-            let bytes = fetch(&url).await?;
+            let bytes = fetch(&url, cx).await?;
             let decode = move || {
                 let small = squared(&image::load_from_memory(&bytes).ok()?, THUMB);
                 Some(Thumb {

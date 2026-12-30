@@ -16,6 +16,7 @@ again.
   one are not offered the update. Say so in the app's description as well as in What's New. To
   bring Intel back, run `rustup target add x86_64-apple-darwin` and then the archive script with
   `ARCHS="arm64 x86_64"`, and test the result on an Intel Mac: that build has never been made.
+- **The icon.** The App Store shows the light one.
 - **App services.** MusicKit and ShazamKit must be on for the App ID in
   [Identifiers](https://developer.apple.com/account/resources/identifiers/list). They were for
   version 1.
@@ -28,7 +29,8 @@ again.
    `cargo test --test live -- --ignored --test-threads 1`, which tries the credentials on the
    real Discogs and Last.fm. It only looks things up.
 3. Make the archive: `./scripts/archive.sh`. It builds, looks for anything App Review turns
-   away (`scripts/audit.sh`), and shows the archive in Xcode's Organizer.
+   away (`scripts/audit.sh`), and shows the archive in Xcode's Organizer. **Product › Archive**
+   in `Vinyl Scrobbler.xcodeproj` does the same.
 4. In the Organizer choose **Distribute App › App Store Connect**. Xcode signs it with your
    distribution certificate, or offers to make one, and uploads it.
 5. Install the build from **TestFlight** and try the four things that only work with the real
@@ -40,6 +42,48 @@ again.
 6. Submit it for review.
 
 ## What to put in App Store Connect
+
+**Subtitle** (30 characters at most)
+
+> Scrobble the records you play
+
+**Promotional text** (170 at most)
+
+> Put a record on, press play as the needle drops, and each track goes to Last.fm as the record goes round.
+
+**Description** (4,000 at most)
+
+> Vinyl Scrobbler keeps your Last.fm profile up to date when you’re playing records.
+>
+> Find the record on your shelf, press play as the needle drops, and the app follows along from your menu bar. Last.fm shows what’s on, and each track is scrobbled as the record goes round.
+>
+> FIND YOUR OWN PRESSING
+> Search Discogs by artist or album, or paste a link to the exact release. The sides and tracks come from the record you own.
+>
+> OR LET IT LISTEN
+> Hold your Mac near the speakers. Shazam recognises the track, and the app works out which album it’s from.
+>
+> PLAYED IT ALREADY?
+> Scrobble All sends the whole record to Last.fm in one go.
+>
+> DRESSED BY THE SLEEVE
+> The window takes its colours from the artwork, in light or dark.
+>
+> AND
+> • Pause while you turn the record over, or skip a track
+> • Scrobbles made offline are kept, and sent when you’re back
+> • Missing track times are filled in from the CD or from Last.fm
+> • Notifications as each track starts, if you want them
+> • Keyboard shortcuts and VoiceOver
+> • No adverts, no analytics, and nothing collected about you
+>
+> You need a free Last.fm account to scrobble, and a Mac with Apple silicon (M1 or later).
+>
+> This application uses Discogs’ API but is not affiliated with, sponsored or endorsed by Discogs. ‘Discogs’ is a trademark of Zink Media, LLC.
+
+**Keywords** (100 at most. Apple turns away other companies' names here.)
+
+> record,records,lp,turntable,scrobble,music,album,tracks,menu bar,listening,history,collection,hi-fi
 
 **What's New**
 
@@ -73,6 +117,7 @@ again.
 **Export compliance.** The app has no encryption of its own: it uses macOS for HTTPS. The
 Info.plist says so, and App Store Connect does not ask.
 
-**Privacy.** The app has no server and collects nothing. Its answers can stay as they were
-unless you want to mention two things in the policy: that sound from the microphone is turned
-into a Shazam signature on the Mac to be matched, and that what is played is sent to Last.fm.
+**Privacy.** The app has no server and collects nothing, so its answers can stay as they were.
+The policy that goes with version 2 is `privacy-policy.md`, the same as on the website. It has to
+be on the website before the app is sent for review: the reviewer opens it from the listing, and
+version 1's says nothing about the microphone.

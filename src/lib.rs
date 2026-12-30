@@ -30,11 +30,17 @@ use gpui_kit::{ActivationPolicy, App, QuitMode};
 
 /// Runs the app until it is quit.
 pub fn run() {
+    use std::io::IsTerminal as _;
+
     use tracing_subscriber::EnvFilter;
-    let wanted = EnvFilter::try_from_env("VINYL_LOG")
-        .unwrap_or_else(|_| EnvFilter::new("warn,vinyl_scrobbler=info"));
+    // The Kit asks for a font that can't be there, to know what a missing one looks like, and
+    // GPUI warns about it every time.
+    let usual = "warn,gpui::text_system=error,vinyl_scrobbler=info";
+    let wanted = EnvFilter::try_from_env("VINYL_LOG").unwrap_or_else(|_| EnvFilter::new(usual));
     tracing_subscriber::fmt()
         .with_env_filter(wanted)
+        // Xcode's console shows the codes for colours as they are.
+        .with_ansi(std::io::stderr().is_terminal())
         .with_writer(std::io::stderr)
         .init();
 

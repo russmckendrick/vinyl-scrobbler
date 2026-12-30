@@ -10,13 +10,6 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-for name in DISCOGS_CONSUMER_KEY DISCOGS_CONSUMER_SECRET LASTFM_API_KEY LASTFM_API_SECRET; do
-    if [[ -z "${!name:-}" ]] && ! grep -qE "^$name=.+" secrets.env 2>/dev/null; then
-        echo "$name is not set. Copy secrets.env.example to secrets.env and fill it in." >&2
-        exit 1
-    fi
-done
-
 app="$(STORE=1 ARCHS="${ARCHS:-arm64}" FEATURES= ./scripts/bundle.sh release | tail -n 1)"
 ./scripts/audit.sh "$app"
 

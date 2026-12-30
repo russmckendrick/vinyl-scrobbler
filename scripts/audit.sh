@@ -51,6 +51,9 @@ report "supports the same macOS as it says" \
     "$(vtool -show-build "$executable" | awk '/minos/ {print $2}' | sort -u | grep -vx "$(plist LSMinimumSystemVersion)")"
 report "has a 1024 pixel icon" \
     "$([[ "$(sips -g pixelWidth "$app/Contents/Resources/AppIcon.icns" | awk '/pixelWidth/ {print $2}')" -ge 1024 ]] || echo "largest is smaller")"
+drawn="$(assetutil --info "$app/Contents/Resources/Assets.car" 2>/dev/null)"
+report "has a light and a dark icon" \
+    "$([[ "$(plist CFBundleIconName)" == AppIcon && "$drawn" == *NSAppearanceNameAqua* && "$drawn" == *NSAppearanceNameDarkAqua* ]] || echo "run scripts/icons.py")"
 
 echo
 echo "$(plist CFBundleShortVersionString) ($(plist CFBundleVersion)) for $(lipo -archs "$executable"), $(du -sh "$app" | cut -f1)"

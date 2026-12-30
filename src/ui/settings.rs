@@ -105,13 +105,19 @@ impl PlayerWindow {
                     ),
             )
             .child(
-                bits::link_row("about", IconName::Info, "About Vinyl Scrobbler", None, cx)
-                    .child(
-                        Icon::new(IconName::ChevronRight)
-                            .size(px(14.))
-                            .text_color(look::palette(cx).muted),
-                    )
-                    .on_click(cx.listener(|this, _, window, cx| this.go(Page::About, window, cx))),
+                bits::link_row(
+                    "about",
+                    IconName::Info.into(),
+                    "About Vinyl Scrobbler",
+                    None,
+                    cx,
+                )
+                .child(
+                    Icon::new(IconName::ChevronRight)
+                        .size(px(14.))
+                        .text_color(look::palette(cx).muted),
+                )
+                .on_click(cx.listener(|this, _, window, cx| this.go(Page::About, window, cx))),
             );
         let account = self.account(cx);
         let page = v_flex().w_full().gap_6().child(account).child(general);

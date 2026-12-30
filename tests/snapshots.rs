@@ -492,6 +492,11 @@ fn main() {
             .choose(Choice::Listen)
             .draw(&format!("{name}-listen-found"));
         stage
+            .resize(shell::SMALLEST)
+            .choose(Choice::Listen)
+            .draw(&format!("{name}-listen-smallest"));
+        stage.resize(shell::SIZE);
+        stage
             .choose(Choice::Settings)
             .draw(&format!("{name}-settings"));
         stage.choose(Choice::About).draw(&format!("{name}-about"));
@@ -500,6 +505,15 @@ fn main() {
             .choose(Choice::About)
             .draw(&format!("{name}-about-smallest"));
         stage.resize(shell::SIZE);
+
+        // The window in the colours of every sleeve there is.
+        for id in 100_001..=100_006u64 {
+            let mut stage = Stage::new(true, theme);
+            stage.search("marlowe");
+            stage.act(|window, cx| window.click(("hit", id), cx));
+            stage.act(|window, cx| window.click(("track", 0usize), cx));
+            stage.pass(95).draw(&format!("{name}-sleeve-{id}"));
+        }
 
         let mut stage = Stage::new(false, theme);
         stage.draw(&format!("{name}-empty-signed-out"));

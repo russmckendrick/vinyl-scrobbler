@@ -8,7 +8,10 @@
 	<string>Vinyl Scrobbler</string>
 	<key>CFBundleExecutable</key>
 	<string>Vinyl Scrobbler</string>
+	<!-- For macOS 15, and then the light and dark one for macOS 26 and later. -->
 	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
 	<string>AppIcon</string>
 	<!-- The same as version 1: this is an update to it, and it finds its settings by it. -->
 	<key>CFBundleIdentifier</key>

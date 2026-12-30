@@ -221,6 +221,24 @@ fn the_window_opens_ready_to_be_told_what_is_playing(cx: &mut TestAppContext) {
 }
 
 #[gpui_kit::test]
+fn a_picture_that_was_lost_on_the_way_is_asked_for_again(cx: &mut TestAppContext) {
+    let mut stage = Stage::new(true, cx);
+    let thumb = |stage: &mut Stage| {
+        let (_, view) = stage.window();
+        let url = "https://demo.invalid/cover/100001";
+        let thumbs = view.read_with(stage.cx, |view, _| view.thumbs.clone());
+        thumbs.update(stage.cx, |thumbs, cx| thumbs.get(url, cx).is_some())
+    };
+    // One for each of the hits.
+    demo::drop_pictures(6);
+    stage.search("marlowe");
+    assert!(!thumb(&mut stage), "it was lost");
+    stage.cx.executor().advance_clock(Duration::from_secs(1));
+    stage.settle();
+    assert!(thumb(&mut stage), "it came the second time");
+}
+
+#[gpui_kit::test]
 fn a_pause_sets_off_nothing_but_what_it_should(cx: &mut TestAppContext) {
     let mut stage = Stage::with_album(cx);
     stage.pass(0);
@@ -480,6 +498,10 @@ fn what_is_heard_is_looked_for(cx: &mut TestAppContext) {
     let mut stage = Stage::new(true, cx);
     stage.click("listen");
     assert_eq!(stage.page(), Page::Listen);
+    // Apple's terms for Shazam ask for this.
+    stage.click("apple-music");
+    let page = stage.cx.opened_url();
+    assert_eq!(page.as_deref(), Some("https://music.apple.com/demo"));
     stage.click("look-for");
     assert_eq!(stage.page(), Page::Search);
     stage.click(("hit", 100_001u64));

@@ -6,6 +6,7 @@
 // on any thread. `src/apple.rs` is the other half.
 
 import AVFoundation
+import AudioToolbox
 import Foundation
 import MusicKit
 import ShazamKit
@@ -100,7 +101,9 @@ private actor Listener {
             switch result {
             case .match(let match):
                 guard let item = match.mediaItems.first else { continue }
-                return (Status.ok, ["title": item.title ?? "", "artist": item.artist ?? ""], "")
+                var heard = ["title": item.title ?? "", "artist": item.artist ?? ""]
+                heard["page"] = item.appleMusicURL?.absoluteString
+                return (Status.ok, heard, "")
             case .noMatch:
                 // Needle noise or a quiet passage: keep listening until the time is up.
                 continue
@@ -118,48 +121,75 @@ private actor Listener {
 }
 
 /// How loud it is at the microphone, for something to be seen while it listens. Shazam keeps
-/// what it hears to itself. This keeps nothing: it only asks macOS for the level.
-private final class Meter: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, @unchecked Sendable {
+/// what it hears to itself. This keeps nothing: it only asks macOS for the level. An audio
+/// queue has nothing to do with cameras, which a capture session wakes up even for sound.
+private final class Meter: @unchecked Sendable {
     static let shared = Meter()
-    private let queue = DispatchQueue(label: "app.vinyl-scrobbler.meter")
+    private let work = DispatchQueue(label: "app.vinyl-scrobbler.meter")
+    private let sound = DispatchQueue(label: "app.vinyl-scrobbler.meter.sound")
     private let lock = NSLock()
-    private var session: AVCaptureSession?
+    private var queue: AudioQueueRef?
     /// How many are listening: one can start before the last has quite stopped.
     private var wanted = 0
-    private var channel: AVCaptureAudioChannel?
 
     func start() {
-        queue.async { [self] in
+        work.async { [self] in
             wanted += 1
-            guard session == nil,
-                let microphone = AVCaptureDevice.default(for: .audio),
-                let input = try? AVCaptureDeviceInput(device: microphone)
+            guard lock.withLock({ queue == nil }) else { return }
+            var format = AudioStreamBasicDescription(
+                mSampleRate: 44_100, mFormatID: kAudioFormatLinearPCM,
+                mFormatFlags: kLinearPCMFormatFlagIsSignedInteger | kLinearPCMFormatFlagIsPacked,
+                mBytesPerPacket: 2, mFramesPerPacket: 1, mBytesPerFrame: 2,
+                mChannelsPerFrame: 1, mBitsPerChannel: 16, mReserved: 0)
+            var made: AudioQueueRef?
+            // It has to have somewhere to put the sound, which is written over straight away.
+            let again: AudioQueueInputCallbackBlock = { queue, buffer, _, _, _ in
+                AudioQueueEnqueueBuffer(queue, buffer, 0, nil)
+            }
+            guard AudioQueueNewInputWithDispatchQueue(&made, &format, 0, sound, again) == noErr,
+                let made
             else { return }
-            let session = AVCaptureSession()
-            // It has to be given somewhere to send the sound, which goes no further.
-            let output = AVCaptureAudioDataOutput()
-            output.setSampleBufferDelegate(self, queue: queue)
-            guard session.canAddInput(input), session.canAddOutput(output) else { return }
-            session.addInput(input)
-            session.addOutput(output)
-            session.startRunning()
-            self.session = session
-            lock.withLock { channel = output.connections.first?.audioChannels.first }
+            var on: UInt32 = 1
+            AudioQueueSetProperty(
+                made, kAudioQueueProperty_EnableLevelMetering, &on,
+                UInt32(MemoryLayout<UInt32>.size))
+            for _ in 0..<3 {
+                var buffer: AudioQueueBufferRef?
+                if AudioQueueAllocateBuffer(made, 4096, &buffer) == noErr, let buffer {
+                    AudioQueueEnqueueBuffer(made, buffer, 0, nil)
+                }
+            }
+            guard AudioQueueStart(made, nil) == noErr else {
+                AudioQueueDispose(made, true)
+                return
+            }
+            lock.withLock { queue = made }
         }
     }
 
     func stop() {
-        queue.async { [self] in
+        work.async { [self] in
             wanted -= 1
             guard wanted == 0 else { return }
-            lock.withLock { channel = nil }
-            session?.stopRunning()
-            session = nil
+            let last = lock.withLock {
+                defer { queue = nil }
+                return queue
+            }
+            if let last { AudioQueueDispose(last, true) }
         }
     }
 
     /// In decibels, where 0 is as loud as can be.
-    var loudness: Float { lock.withLock { channel?.averagePowerLevel ?? -160 } }
+    var loudness: Float {
+        lock.withLock {
+            guard let queue else { return -160 }
+            var level = AudioQueueLevelMeterState()
+            var size = UInt32(MemoryLayout<AudioQueueLevelMeterState>.size)
+            let asked = AudioQueueGetProperty(
+                queue, kAudioQueueProperty_CurrentLevelMeterDB, &level, &size)
+            return asked == noErr ? level.mAveragePower : -160
+        }
+    }
 }
 
 @_cdecl("vs_loudness")

@@ -442,10 +442,15 @@ impl PlayerWindow {
                 .px_3()
                 .pt_4()
                 .pb_2()
-                .child(bits::note(
-                    format!("{about}. Data provided by Discogs."),
-                    cx,
-                ))
+                .child(bits::note(about, cx))
+                .child({
+                    let words = "Data provided by Discogs.";
+                    let note = bits::note(words, cx);
+                    match album.url.clone() {
+                        Some(url) => bits::opens(note, "data-by", words, url).into_any_element(),
+                        None => note.into_any_element(),
+                    }
+                })
                 .into_any_element(),
         );
         div()

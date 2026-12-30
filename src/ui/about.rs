@@ -5,7 +5,9 @@ use gpui_kit::component::{Icon, v_flex};
 use gpui_kit::prelude::*;
 use gpui_kit::{App, Context, div, px};
 
+use super::bits::Sign;
 use super::{BAR, PlayerWindow, bits, look};
+use crate::assets::{APPLE_MUSIC, DISCOGS, LASTFM, LOGO, PADLOCK, SHAZAM};
 
 /// How deep the hood is on this page, which has the app's name on it.
 pub const HOOD: f32 = BAR + 138.;
@@ -13,19 +15,19 @@ pub const HOOD: f32 = BAR + 138.;
 const UNDER: f32 = 30.;
 
 /// Somewhere to go: what it is called, what is there, its icon and its address.
-type Link = (&'static str, &'static str, IconName, &'static str);
+type Link = (&'static str, &'static str, Sign, &'static str);
 
 const OURS: [Link; 2] = [
     (
         "Website",
         "vinyl-scrobbler.app",
-        IconName::Globe,
+        Sign::Coloured(LOGO),
         "https://www.vinyl-scrobbler.app/",
     ),
     (
         "Privacy",
         "How your information is handled",
-        IconName::Lock,
+        Sign::Coloured(PADLOCK),
         "https://www.vinyl-scrobbler.app/privacy-policy/",
     ),
 ];
@@ -34,25 +36,25 @@ const THEIRS: [Link; 4] = [
     (
         "Last.fm",
         "Scrobbling, track information and artwork",
-        IconName::AudioLines,
+        Sign::Coloured(LASTFM),
         "https://www.last.fm/",
     ),
     (
         "Discogs",
         "Records, track lists and artwork",
-        IconName::Disc3,
+        Sign::Coloured(DISCOGS),
         "https://www.discogs.com/",
     ),
     (
         "Apple Music",
         "Artwork",
-        IconName::Music,
+        Sign::Coloured(APPLE_MUSIC),
         "https://music.apple.com/",
     ),
     (
         "Shazam",
         "Music recognition",
-        IconName::Mic,
+        Sign::Coloured(SHAZAM),
         "https://www.shazam.com/",
     ),
 ];
@@ -62,8 +64,8 @@ fn links(links: &'static [Link], cx: &App) -> impl IntoElement {
     let rows = links
         .iter()
         .enumerate()
-        .map(|(index, &(name, meaning, icon, page))| {
-            bits::link_row(name, icon, name, Some(meaning), cx)
+        .map(|(index, &(name, meaning, sign, page))| {
+            bits::link_row(name, sign, name, Some(meaning), cx)
                 .when(index == 0, |row| row.border_t_0())
                 .child(
                     Icon::new(IconName::ArrowUpRight)

@@ -3,13 +3,14 @@
 
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants as _};
-use gpui_kit::component::v_flex;
+use gpui_kit::component::{h_flex, v_flex};
 use gpui_kit::prelude::*;
 use gpui_kit::{Context, EventEmitter, Role, SharedString, Task, Window, div, px};
 
 use super::motion::{Change, ramp};
 use super::{bits, look};
 use crate::apple::{self, Fault, Heard};
+use crate::assets::{APPLE_MUSIC, SHAZAM};
 use crate::discogs::clean_title;
 use crate::lastfm;
 
@@ -36,6 +37,7 @@ enum State {
         title: String,
         artist: String,
         album: Option<String>,
+        page: Option<String>,
     },
     Failed(Fault),
 }
@@ -71,6 +73,7 @@ impl Listen {
             };
             // Last.fm knows the track by the name on the record, not by the reissue's.
             let (title, artist) = (clean_title(&heard.title), heard.artist.clone());
+            let page = heard.page.clone();
             if listen
                 .update(cx, |listen, cx| listen.show(State::Placing(heard), cx))
                 .is_err()
@@ -82,6 +85,7 @@ impl Listen {
                     title: track.title,
                     artist: track.artist,
                     album: track.album,
+                    page,
                 },
                 // Without the album there is still plenty to search for.
                 Err(fault) => {
@@ -90,6 +94,7 @@ impl Listen {
                         title,
                         artist,
                         album: None,
+                        page,
                     }
                 }
             };
@@ -114,8 +119,8 @@ impl Listen {
             State::Idle => ("Ready to listen".into(), HEARD.into()),
             State::Listening => ("Listening…".into(), HEARD.into()),
             State::Placing(heard) => (heard.title.clone(), format!("{}. Finding the album…", heard.artist)),
-            State::Found { title, artist, album: Some(album) } => (title.clone(), format!("{artist} — {album}")),
-            State::Found { title, artist, album: None } => (title.clone(), artist.clone()),
+            State::Found { title, artist, album: Some(album), .. } => (title.clone(), format!("{artist} — {album}")),
+            State::Found { title, artist, album: None, .. } => (title.clone(), artist.clone()),
             State::Failed(Fault::NothingFound(_)) => {
                 ("Didn’t recognise that".into(), "Turn it up or move your Mac closer to the speakers, then try again.".into())
             }
@@ -183,6 +188,7 @@ impl Render for Listen {
                 title,
                 artist,
                 album,
+                ..
             } => Some(format!("{artist} - {}", album.as_ref().unwrap_or(title))),
             _ => None,
         };
@@ -211,6 +217,11 @@ impl Render for Listen {
             State::Failed(_) => vec![again("Try Again", cx).primary()],
             State::Idle => vec![again("Listen", cx).primary()],
         };
+        let page = match &self.state {
+            State::Placing(heard) => heard.page.clone(),
+            State::Found { page, .. } => page.clone(),
+            _ => None,
+        };
         let (size, most, _) = self.lines();
         let line = SharedString::from(line);
         let p = look::palette(cx);
@@ -234,15 +245,18 @@ impl Render for Listen {
                 .child(div().flex_1())
                 .child(v_flex().w_full().flex_none().gap(px(10.)).children(buttons))
                 .child(
-                    div()
+                    h_flex()
                         .w_full()
                         .flex_none()
+                        .justify_center()
+                        .gap(px(16.))
                         .pt(px(12.))
                         .pb(px(16.))
-                        .text_center()
-                        .text_xs()
-                        .text_color(p.muted)
-                        .child("Music recognition by Shazam."),
+                        .child(bits::by(SHAZAM, "Music recognition by Shazam", cx))
+                        .children(page.map(|page| {
+                            let name = "Listen on Apple Music";
+                            bits::opens(bits::by(APPLE_MUSIC, name, cx), "apple-music", name, page)
+                        })),
                 ),
         )
     }

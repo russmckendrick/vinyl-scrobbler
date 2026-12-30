@@ -1,0 +1,260 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5C0000000000000000000001 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000010 /* AppIcon.icns */; };
+		5C0000000000000000000002 /* Assets.car in Resources */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000016 /* Assets.car */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5C0000000000000000000010 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = AppIcon.icns; path = packaging/macos/AppIcon.icns; sourceTree = "<group>"; };
+		5C0000000000000000000011 /* Vinyl Scrobbler.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Vinyl Scrobbler.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C0000000000000000000012 /* Cargo.toml */ = {isa = PBXFileReference; lastKnownFileType = text; path = Cargo.toml; sourceTree = "<group>"; };
+		5C0000000000000000000013 /* build.rs */ = {isa = PBXFileReference; lastKnownFileType = text; path = build.rs; sourceTree = "<group>"; };
+		5C0000000000000000000014 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		5C0000000000000000000015 /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
+		5C0000000000000000000016 /* Assets.car */ = {isa = PBXFileReference; lastKnownFileType = file; name = Assets.car; path = packaging/macos/Assets.car; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5C0000000000000000000020 /* src */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = src;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000021 /* native */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = native;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000022 /* tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = tests;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000023 /* assets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = assets;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000024 /* packaging */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = packaging;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000025 /* scripts */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = scripts;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000026 /* docs */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = docs;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXGroup section */
+		5C0000000000000000000030 = {
+			isa = PBXGroup;
+			children = (
+				5C0000000000000000000020 /* src */,
+				5C0000000000000000000021 /* native */,
+				5C0000000000000000000022 /* tests */,
+				5C0000000000000000000023 /* assets */,
+				5C0000000000000000000024 /* packaging */,
+				5C0000000000000000000025 /* scripts */,
+				5C0000000000000000000026 /* docs */,
+				5C0000000000000000000012 /* Cargo.toml */,
+				5C0000000000000000000013 /* build.rs */,
+				5C0000000000000000000014 /* README.md */,
+				5C0000000000000000000015 /* AGENTS.md */,
+				5C0000000000000000000010 /* AppIcon.icns */,
+				5C0000000000000000000016 /* Assets.car */,
+				5C0000000000000000000031 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000031 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5C0000000000000000000011 /* Vinyl Scrobbler.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5C0000000000000000000040 /* Vinyl Scrobbler */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C0000000000000000000061 /* Build configuration list for PBXNativeTarget "Vinyl Scrobbler" */;
+			buildPhases = (
+				5C0000000000000000000041 /* Resources */,
+				5C0000000000000000000042 /* Build with Cargo */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Vinyl Scrobbler";
+			productName = "Vinyl Scrobbler";
+			productReference = 5C0000000000000000000011 /* Vinyl Scrobbler.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5C0000000000000000000050 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					5C0000000000000000000040 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+				};
+			};
+			buildConfigurationList = 5C0000000000000000000060 /* Build configuration list for PBXProject "Vinyl Scrobbler" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5C0000000000000000000030;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5C0000000000000000000031 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5C0000000000000000000040 /* Vinyl Scrobbler */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5C0000000000000000000041 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C0000000000000000000001 /* AppIcon.icns in Resources */,
+				5C0000000000000000000002 /* Assets.car in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5C0000000000000000000042 /* Build with Cargo */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Build with Cargo";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+				"$(DERIVED_FILE_DIR)/never-made-so-that-cargo-is-always-asked",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "exec \"$SRCROOT/scripts/xcode.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5C0000000000000000000070 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				USE_HEADERMAP = NO;
+			};
+			name = Debug;
+		};
+		5C0000000000000000000071 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				USE_HEADERMAP = NO;
+			};
+			name = Release;
+		};
+		5C0000000000000000000072 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = packaging/macos/VinylScrobbler.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 478SKTUXHT;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = packaging/macos/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.russmckendrick.vinyl-scrobbler";
+				PRODUCT_NAME = "Vinyl Scrobbler";
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Debug;
+		};
+		5C0000000000000000000073 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = packaging/macos/VinylScrobbler.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 478SKTUXHT;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = packaging/macos/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.russmckendrick.vinyl-scrobbler";
+				PRODUCT_NAME = "Vinyl Scrobbler";
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5C0000000000000000000060 /* Build configuration list for PBXProject "Vinyl Scrobbler" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C0000000000000000000070 /* Debug */,
+				5C0000000000000000000071 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C0000000000000000000061 /* Build configuration list for PBXNativeTarget "Vinyl Scrobbler" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C0000000000000000000072 /* Debug */,
+				5C0000000000000000000073 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5C0000000000000000000050 /* Project object */;
+}

@@ -6,11 +6,12 @@ use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::component::{ActiveTheme as _, Icon, StyledExt as _, h_flex, v_flex};
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    App, BoxShadow, Div, ElementId, FontWeight, Role, ScrollHandle, SharedString, Stateful,
-    TestSupportExt as _, div, hsla, px, rems,
+    App, BoxShadow, Div, ElementId, FontWeight, Img, Role, ScrollHandle, SharedString, Stateful,
+    TestSupportExt as _, div, hsla, img, px, rems,
 };
 
 use super::look;
+use crate::assets::Picture;
 
 /// A page's scrolling body.
 pub fn scroller(
@@ -66,9 +67,22 @@ pub fn shadow(alpha: f32, down: f32, spread: f32) -> BoxShadow {
     BoxShadow::new(px(0.), px(down), hsla(0., 0., 0., alpha)).blur_radius(px(spread))
 }
 
-/// The icon a row starts with, in the accent's colour. They all take up the same room, for
-/// what comes after them to line up.
-pub fn lead(icon: IconName, cx: &App) -> Div {
+/// What a row starts with: an icon in one colour, or one that has its own.
+#[derive(Clone, Copy)]
+pub enum Sign {
+    Plain(IconName),
+    Coloured(Picture),
+}
+
+impl From<IconName> for Sign {
+    fn from(icon: IconName) -> Self {
+        Self::Plain(icon)
+    }
+}
+
+/// The icon a row starts with, in the accent's colour if it is a plain one. They all take up the same
+/// room, for what comes after them to line up.
+pub fn lead(sign: impl Into<Sign>, cx: &App) -> Div {
     div()
         .w(px(26.))
         .h(px(34.))
@@ -76,11 +90,13 @@ pub fn lead(icon: IconName, cx: &App) -> Div {
         .flex()
         .items_center()
         .justify_center()
-        .child(
-            Icon::new(icon)
+        .child(match sign.into() {
+            Sign::Plain(icon) => Icon::new(icon)
                 .size(px(22.))
-                .text_color(look::palette(cx).accent),
-        )
+                .text_color(look::palette(cx).accent)
+                .into_any_element(),
+            Sign::Coloured(its) => picture(its, 24., cx).into_any_element(),
+        })
 }
 
 /// The name of a part of a list.
@@ -122,7 +138,7 @@ pub fn row(first: bool, cx: &App) -> Div {
 /// A row of a panel that goes somewhere when it is pressed, with what is there under its name.
 pub fn link_row(
     id: &'static str,
-    icon: IconName,
+    sign: Sign,
     name: &'static str,
     meaning: Option<&'static str>,
     cx: &App,
@@ -138,7 +154,7 @@ pub fn link_row(
         .cursor_pointer()
         .hover(|row| row.bg(p.well.opacity(0.6)))
         .focus_visible(|row| row.bg(p.well))
-        .child(lead(icon, cx))
+        .child(lead(sign, cx))
         .child(match meaning {
             Some(meaning) => explained(name, meaning, cx),
             None => div()
@@ -157,6 +173,38 @@ pub fn note(text: impl Into<SharedString>, cx: &App) -> Div {
         .line_height(rems(1.15))
         .text_color(cx.theme().muted_foreground)
         .child(text.into())
+}
+
+/// An icon in its own colours, for the page it is on.
+pub fn picture(picture: Picture, size: f32, cx: &App) -> Img {
+    let dark = cx.theme().is_dark();
+    img(if dark { picture.dark } else { picture.light })
+        .size(px(size))
+        .flex_none()
+}
+
+/// Small print, after the icon of the company it is about.
+pub fn by(theirs: Picture, text: &'static str, cx: &App) -> Div {
+    h_flex()
+        .flex_none()
+        .gap(px(6.))
+        .child(picture(theirs, 16., cx))
+        .child(note(text, cx))
+}
+
+/// Makes small print open a page.
+pub fn opens(print: Div, id: &'static str, name: &'static str, page: String) -> impl IntoElement {
+    print
+        .id(id)
+        .test_support()
+        .role(Role::Link)
+        .aria_label(name)
+        .tab_index(0)
+        .cursor_pointer()
+        .underline()
+        .hover(|link| link.opacity(0.75))
+        .focus_visible(|link| link.opacity(0.75))
+        .on_click(move |_, _, cx| cx.open_url(&page))
 }
 
 /// A name with what it means under it.

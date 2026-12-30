@@ -5,10 +5,12 @@
 #
 # Environment:
 #   ARCHS          "arm64", "x86_64" or both. Defaults to this Mac's.
-#   STORE          Set to anything to give the app its real bundle ID, as archive.sh does.
-#                  Otherwise it ends in ".dev", so that a build being tried out has settings
-#                  of its own and leaves the installed app's alone.
-#   FEATURES       Cargo features, such as "driver". Development only.
+#   STORE          Set to anything to give the app its real bundle ID, as archive.sh and
+#                  xcode.sh do. Otherwise it ends in ".dev", so that a build being tried out
+#                  has settings of its own and leaves the installed app's alone. A release
+#                  with it also has to have the credentials.
+#   BUNDLE_DIR     Where to put the app. Defaults to target/bundle.
+#   FEATURES       Cargo features, such as "driver metal-capture". Development only.
 #   SIGN_IDENTITY  A code-signing identity. Defaults to an ad-hoc signature, which runs on
 #                  this Mac, but where Apple Music and Shazam will not answer: they want
 #                  the app's real App ID.
@@ -28,13 +30,22 @@ if [[ -z "${DEVELOPER_DIR:-}" && -d "$xcode" ]]; then
     export DEVELOPER_DIR="$xcode"
 fi
 
+if [[ "$profile" == release && -n "${STORE:-}" ]]; then
+    for name in DISCOGS_CONSUMER_KEY DISCOGS_CONSUMER_SECRET LASTFM_API_KEY LASTFM_API_SECRET; do
+        if [[ -z "${!name:-}" ]] && ! grep -qE "^$name=.+" secrets.env 2>/dev/null; then
+            echo "error: $name is not set. Copy secrets.env.example to secrets.env and fill it in." >&2
+            exit 1
+        fi
+    done
+fi
+
 if [[ "$profile" == release ]]; then
     # Rust writes the path of each source file into its panic messages, and this Mac's
     # user name with it.
     export RUSTFLAGS="--remap-path-prefix=$PWD=. --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}/registry/src=crates --remap-path-prefix=$HOME=~"
 fi
 
-app="target/bundle/$profile/Vinyl Scrobbler.app"
+app="${BUNDLE_DIR:-target/bundle}/$profile/Vinyl Scrobbler.app"
 executable="$app/Contents/MacOS/Vinyl Scrobbler"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
@@ -58,7 +69,7 @@ for arch in $archs; do
 done
 lipo -create "${slices[@]}" -output "$executable"
 
-cp "$packaging/AppIcon.icns" "$app/Contents/Resources/"
+cp "$packaging/AppIcon.icns" "$packaging/Assets.car" "$app/Contents/Resources/"
 plist="$app/Contents/Info.plist"
 cp "$packaging/Info.plist" "$plist"
 printf 'APPL????' > "$app/Contents/PkgInfo"

@@ -25,6 +25,8 @@ struct Demo {
     /// Whether pictures are a long time coming, and what waits for them.
     slow: bool,
     waiting: Vec<oneshot::Sender<()>>,
+    /// How many of the next pictures don't get through.
+    dropped: usize,
     /// The person has withdrawn the app's permission.
     withdrawn: bool,
     /// Last.fm has suspended the app's key.
@@ -84,6 +86,11 @@ pub fn set_slow(slow: bool) {
             demo.waiting.clear();
         }
     });
+}
+
+/// Has the next few requests for pictures come to nothing.
+pub fn drop_pictures(count: usize) {
+    DEMO.with_borrow_mut(|demo| demo.dropped = count);
 }
 
 /// Waits for as long as this takes to come.
@@ -158,6 +165,7 @@ pub async fn heard() -> Result<Heard, Fault> {
         None => Ok(Heard {
             title: "Low Tide, High Street (2019 Remaster)".into(),
             artist: "Marlowe & the Night Buses".into(),
+            page: Some("https://music.apple.com/demo".into()),
         }),
     }
 }
@@ -187,6 +195,10 @@ pub fn answer(request: &Request) -> Option<Answer> {
         }
         let url = request.url.as_str();
         if let Some(number) = url.strip_prefix("https://demo.invalid/cover/") {
+            if demo.dropped > 0 {
+                demo.dropped -= 1;
+                return Some(Err(Unreachable("The network connection was lost.".into())));
+            }
             return Some(Ok(Response {
                 status: 200,
                 body: cover(number.parse().unwrap_or(0)),
@@ -222,7 +234,7 @@ fn discogs(url: &str) -> (u16, Value) {
             200,
             json!({"results": [
                 hit(100_001, marlowe, "1978", json!(["Vinyl", "LP", "Album", "Gatefold"]), "UK", "Tramline"),
-                hit(100_002, marlowe, "1978", json!(["Vinyl", "LP", "Album"]), "Germany", "Tramline"),
+                hit(100_002, "Marlowe & die Nachtbusse - Letzte Runde im Freibad", "1978", json!(["Vinyl", "LP", "Album"]), "Germany", "Tramline"),
                 hit(100_003, marlowe, "2019", json!(["Vinyl", "LP", "Album", "Reissue", "180 Gram"]), "Europe", "Second Pressing"),
                 hit(100_004, "Marlowe & the Night Buses - Low Tide, High Street", "1978", json!(["Vinyl", "7\"", "Single"]), "UK", "Tramline"),
                 hit(100_005, "Odile Marchetti - Glass Weather", "1983", json!(["Vinyl", "LP", "Album"]), "France", "Disques Azur"),
@@ -259,30 +271,84 @@ const CD: u64 = 100_011;
 const LISTENER: u64 = 7;
 
 fn release(id: u64) -> Value {
-    let (title, artist) = match id {
-        100_004 => ("Low Tide, High Street", "Marlowe & the Night Buses (2)"),
-        100_005 => ("Glass Weather", "Odile Marchetti"),
-        100_006 => ("Kitchen Disco", "The Paper Kites Club"),
-        _ => ("Last Orders at the Lido", "Marlowe & the Night Buses (2)"),
-    };
     let track = |position: &str, title: &str, duration: &str| json!({"position": position, "type_": "track", "title": title, "duration": duration});
+    let heading =
+        |title: &str| json!({"position": "", "type_": "heading", "title": title, "duration": ""});
+    let marlowe = "Marlowe & the Night Buses (2)";
+    let (title, artist, year, tracks) = match id {
+        100_002 => (
+            "Letzte Runde im Freibad",
+            "Marlowe & die Nachtbusse",
+            1978,
+            vec![
+                track("A1", "Ebbe in der Hauptstraße", "4:15"),
+                track("A2", "Nummer 38", "3:31"),
+                track("A3", "Die Tochter des Laternenanzünders", "5:52"),
+                track("A4", "Chlor", "3:36"),
+                track("B1", "Letzte Runde im Freibad", "7:04"),
+                track("B2", "Der Liegestuhlwärter", "2:55"),
+                track("B3", "Postkarte von der Endstation", "4:26"),
+                track("B4", "Licht aus am Pier", "4:41"),
+            ],
+        ),
+        100_004 => (
+            "Low Tide, High Street",
+            marlowe,
+            1978,
+            vec![
+                track("A", "Low Tide, High Street", "3:38"),
+                track("B", "The Last Tram Home", "2:56"),
+            ],
+        ),
+        100_005 => (
+            "Glass Weather",
+            "Odile Marchetti",
+            1983,
+            vec![
+                track("A1", "Glass Weather", "5:04"),
+                track("A2", "Pink Taxi", "3:41"),
+                track("A3", "Four Floors Up", "4:22"),
+                track("A4", "Condensation", "3:09"),
+                track("B1", "The Other Umbrella", "4:47"),
+                track("B2", "Vitrine", "3:33"),
+                track("B3", "Hotel Stationery", "5:18"),
+                track("B4", "Clearing from the West", "6:02"),
+            ],
+        ),
+        100_006 => (
+            "Kitchen Disco",
+            "The Paper Kites Club",
+            1981,
+            vec![
+                track("A", "Kitchen Disco", "7:14"),
+                track("B1", "Mind the Lino", "5:26"),
+                track("B2", "Kitchen Disco (Washing Up Version)", "6:08"),
+            ],
+        ),
+        _ => (
+            "Last Orders at the Lido",
+            marlowe,
+            1978,
+            vec![
+                heading("Side One"),
+                track("A1", "Low Tide, High Street", "4:12"),
+                track("A2", "Number 38", "3:27"),
+                track("A3", "The Lamplighter’s Daughter", "5:46"),
+                track("A4", "Chlorine", ""),
+                heading("Side Two"),
+                track("B1", "Last Orders at the Lido", "6:58"),
+                track("B2", "Deckchair Attendant", "2:51"),
+                track("B3", "A Postcard from the Terminus", ""),
+                track("B4", "Lights Out on the Pier", ""),
+            ],
+        ),
+    };
     json!({
-        "id": id, "master_id": 1, "title": title, "year": 1978,
+        "id": id, "master_id": 1, "title": title, "year": year,
         "uri": format!("https://www.discogs.com/release/{id}"),
         "artists": [{"name": artist}],
         "images": [{"type": "primary", "uri": format!("https://demo.invalid/cover/{id}")}],
-        "tracklist": [
-            {"position": "", "type_": "heading", "title": "Side One", "duration": ""},
-            track("A1", "Low Tide, High Street", "4:12"),
-            track("A2", "Number 38", "3:27"),
-            track("A3", "The Lamplighter’s Daughter", "5:46"),
-            track("A4", "Chlorine", ""),
-            {"position": "", "type_": "heading", "title": "Side Two", "duration": ""},
-            track("B1", "Last Orders at the Lido", "6:58"),
-            track("B2", "Deckchair Attendant", "2:51"),
-            track("B3", "A Postcard from the Terminus", ""),
-            track("B4", "Lights Out on the Pier", ""),
-        ],
+        "tracklist": tracks,
     })
 }
 
@@ -332,6 +398,10 @@ impl Demo {
                     "scrobble": vec![json!({"ignoredMessage": {"code": "0", "#text": ""}}); count]}})
             }
             "track.updateNowPlaying" => json!({"nowplaying": {}}),
+            // It only knows the one album. The others' sleeves come from Discogs.
+            "album.getInfo" if !terms.contains("Last%20Orders") => {
+                return (400, json!({"error": 6, "message": "Album not found"}));
+            }
             "album.getInfo" => json!({"album": {
                 "name": "Last Orders at the Lido", "artist": "Marlowe & the Night Buses",
                 "image": [{"size": "mega", "#text": "https://demo.invalid/cover/100001"}],

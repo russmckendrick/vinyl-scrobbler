@@ -44,6 +44,9 @@ name = "snapshots"
 harness = false
 
 [features]
+# For running under Xcode's Metal capture. It puts an object in place of the GPU that passes
+# messages on, and objc2's checks, which debug builds have, take that for a mistake and stop.
+metal-capture = ["objc2/disable-encoding-assertions"]
 # Lets a script click, type and take pictures of the app (GPUI_KIT_DRIVER=stdin).
 # Development only: the App Store script refuses a build that has it.
 driver = ["gpui-kit/driver"]

@@ -11,10 +11,11 @@ Vinyl Scrobbler is a macOS menu bar app that scrobbles vinyl records to Last.fm.
 
 ## Rules that aren't obvious
 
+- **Xcode only wraps `scripts/bundle.sh`.** `Vinyl Scrobbler.xcodeproj` runs `scripts/xcode.sh` in place of compiling, then adds the icon and signs. The version comes from `Cargo.toml` and `packaging/macos/build-number`, not from Xcode, and its builds have the app's real bundle ID, so they share the installed app's settings.
 - **No private AppKit.** App Review rejects it. GPUI's macOS backend is patched for this in `vendor/`; read `vendor/README.md` before touching GPUI's version. `scripts/audit.sh` checks the finished app.
 - **What version 1 left behind must still be found.** The bundle ID, the UserDefaults names and the keychain item in `src/settings.rs` can't change, or people who update are signed out.
 - **The demo answers in place of the network.** `src/demo.rs` stands in for Discogs and Last.fm at the HTTP layer, for tests, snapshots and store screenshots. Tests must not reach the network, the keychain or the user's settings. Release builds leave it out, and the audit checks.
-- **The icons are our own**, in `assets/icons`, under the names the Kit knows its icons by, so its components use them too. Draw a new one in the same way: solid, rounded, with the quieter part see-through. The app's icon is drawn at every size by `scripts/icons.py`, and the menu bar's by `src/tray.rs`.
+- **The icons are our own**, in `assets/icons`, under the names the Kit knows its icons by, so its components use them too. Draw a new one in the same way: solid, rounded, with the quieter part see-through. The app's icon is drawn by `scripts/icons.py`, light and dark for macOS 26 and later and one for macOS 15, and the menu bar's by `src/tray.rs`. Run the script again after changing `AppIcon.icon`: what it compiles is kept in the repository.
 - **Motion is worked out from the time** in `src/ui/motion.rs`, and a frame is asked for only while something is on its way. Don't use the Kit's own animations for a transition: one inside another starts again with it. A paused or idle window should use no CPU.
 - **Nothing just goes.** The scene's picture shrinks into what the next page has at the top (`hero` in `src/ui/mod.rs`), what is on a sheet moves with the sheet, and the search field is one thing that two pages share. A page that is leaving is drawn as it was until it has faded.
 - **The deck is told the time.** `src/deck.rs` never reads a clock, so a whole album can be tested in a moment. `demo::pass` moves time on for everything else.
@@ -24,7 +25,7 @@ Vinyl Scrobbler is a macOS menu bar app that scrobbles vinyl records to Last.fm.
 - **Networking goes through NSURLSession** (`src/http.rs`), so the app has no encryption of its own to declare. Don't add an HTTP or TLS crate.
 - **Swift is only for what has no other way in**: MusicKit and ShazamKit, in `native/AppleServices.swift`. Neither works in a build without the real App ID, so the app carries on without them.
 - **Never print or commit credentials.** They come from `secrets.env`, which git ignores.
-- **Discogs' notice stays** on the About page and in the README. Their terms ask for it.
+- **Discogs' notice stays** on the About page and in the README, and "Data provided by Discogs" stays beside a record, linked to its page. Their terms ask for it. Apple's ask for the link to Apple Music where Listen shows what Shazam heard. Other companies' icons are in `assets/brands`, whose README says what each owner asks.
 - Clickable elements need an ID, an accessibility label and `.test_support()`.
 
 ## Source control

@@ -53,6 +53,8 @@ cp secrets.env.example secrets.env   # then add your own Discogs and Last.fm key
 ./scripts/bundle.sh         # the real app, in target/bundle/release
 ```
 
+Or open `Vinyl Scrobbler.xcodeproj` in Xcode, which builds the same thing and signs it. You will need to choose your own team there.
+
 [AGENTS.md](AGENTS.md) says how it fits together, and [docs/app-store.md](docs/app-store.md) how it is released.
 
 ## Contributing

@@ -96,6 +96,10 @@ pub async fn artwork(artist: &str, album: &str, edge: i32) -> Result<String, Fau
 pub struct Heard {
     pub title: String,
     pub artist: String,
+    /// The song on Apple Music, if it is there. Apple asks for a link to it wherever what
+    /// Shazam says is shown.
+    #[serde(default)]
+    pub page: Option<String>,
 }
 
 /// Listens through the microphone until Shazam knows the track or the time is up. The
